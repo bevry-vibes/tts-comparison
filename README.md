@@ -29,7 +29,7 @@ Full evidence table in [FINDINGS.md](./FINDINGS.md). Audition clips in [`auditio
 | ❌ eliminated | Fish S2 Pro, Step Audio EditX | No usable open CPU runtime / 13B-class GPU models |
 | ❌ skipped | Qwen3-TTS 1.7B, VoxCPM2 | Apache-2.0 but CUDA-documented and no British voice — revisit if a GPU enters the household |
 
-**Catalogue coverage (2026-12-08):** the [Democratic AI](https://democratic-ai.bevry.me) catalogue now records 25 speech-synthesis roots. [FINDINGS.md § Democratic AI catalogue coverage](./FINDINGS.md#democratic-ai-catalogue-coverage-2026-12-08) maps every one to this project: 12 are direct TTS candidates (Drama 3 is blocked by its 35.9B size), 10 are audio LLMs or speech-to-speech models rather than standalone TTS, and 3 are the wrong language or a component. The measured winner remains Higgs Audio v3 4B until a candidate is auditioned. First in the queue: Underdog-Woof, Mach-Boom/Echo-Air, Paradee-8M, ZONOS3-Mini, VelvetVoice, and Audio8-TTS-Realistic-Air.
+**Catalogue coverage (2026-12-08):** the [Democratic AI](https://democratic-ai.bevry.me) catalogue now records 25 models tagged `task:speech-synthesis`. [FINDINGS.md § Democratic AI catalogue coverage](./FINDINGS.md#democratic-ai-catalogue-coverage-2026-12-08) maps every one to this project: 12 are direct TTS candidates (Drama 3 is blocked by its 35.9B size), 10 are audio LLMs or speech-to-speech models rather than standalone TTS, and 3 are the wrong language or a component. The measured winner remains Higgs Audio v3 4B until a candidate is auditioned. First in the queue: Underdog-Woof, Mach-Boom/Echo-Air, Paradee-8M, ZONOS3-Mini, VelvetVoice, and Audio8-TTS-Realistic-Air.
 
 ## Where this stands (2026-09-09) & what's next
 
