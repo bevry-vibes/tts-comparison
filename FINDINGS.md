@@ -92,6 +92,21 @@ Priority order for the next pass, based on the constraints in the README (Apple 
 
 The measured engines above remain the baseline. None of these candidates displaces Higgs Audio v3 4B until it is auditioned.
 
+### Hosted options for the oversized models
+
+Cloudflare Workers AI cannot test these models. Its Text-to-Speech catalogue has only MyShell MeloTTS and the Deepgram Aura voices; Workers AI does not accept arbitrary weights. Cloudflare AI Gateway can front a supported external provider, but it does not add model availability.
+
+| model | managed option | notes |
+| --- | --- | --- |
+| Drama 3 | Fish Audio API; OpenRouter; Vercel AI Gateway; FlexAI dedicated endpoint | Fish Audio serves `drama-3` directly; OpenRouter and Vercel expose `fish-audio/drama-3`; FlexAI lists a 1×H100 endpoint on request. |
+| Ming-3.0-audio-flash | FlexAI dedicated endpoint | 4×H100 at $17.32 per hour; self-host with vLLM-Omni. |
+| Ming-3.0-tts-0.5B | FlexAI dedicated endpoint | 1×H100 at $4.33 per hour; self-host with SGLang-Omni. |
+| Ming-3.0-tts-tiny | none found | Self-host with SGLang-Omni. |
+| Haru-4B and Haru-122B | none found | Self-host with the Haru server or vLLM; no hosted API found. |
+| Ming-flash-omni-2.0 and Ming-UniAudio | none found | Self-host; no hosted API found. |
+
+These are measurement routes, not deployment candidates: the app's free and offline constraint still applies.
+
 ## Toolchain locations (outside the repo, by design)
 
 `~/.cache/sumba-tts/` — python venvs (`kokoro-venv`, `piper-venv`, `chatterbox-venv`), Breeze runtime + Q8 weights. `~/.cache/nemo-build/src/` — NeMo-Speech.cpp + its model cache in `~/Library/Caches/NeMoSpeech/`. `data/higgs/` (in the sumba-bisa repo, gitignored) — Higgs weights.
