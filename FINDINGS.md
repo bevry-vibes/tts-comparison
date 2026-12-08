@@ -30,6 +30,68 @@ Sources: [Artificial Analysis open-weights leaderboard](https://artificialanalys
 - **VoxCPM2** — CUDA ≥ 12 + ~8 GB VRAM documented; no British voice list. Revisit with a GPU.
 - **Maya1, Zonos, OpenVoice v2, XTTS v2, StyleTTS 2, MetaVoice** — not requested; older or GPU-oriented; XTTS/Coqui is effectively abandoned.
 
+## Democratic AI catalogue coverage (2026-12-08)
+
+The [Democratic AI catalogue](https://democratic-ai.bevry.me) now records **25 speech-synthesis roots**. The showdown above auditioned 12 engines, but most predate the catalogue's 90-day window; only Fish Audio's S2 Pro — the previous release folded into Drama 3 — is a current catalogue record. This section maps every current root to this project so a model cannot fall between the two records. Each model name links to its catalogue page, which carries the Hugging Face card and licence evidence.
+
+Status meanings: **candidate** = English or multilingual TTS that could plausibly render the app's word audio on this Mac and has not been auditioned; **blocked** = direct TTS but outside the CPU/Metal constraint; **not standalone TTS** = an audio LLM, speech-to-speech model, or editor whose synthesis path is conversational rather than text-to-clip; **wrong language** = no English; **component** = not a TTS model.
+
+### Direct candidates (12)
+
+| Model | Params | Licence | Languages | Status for Sumba Bisa |
+| --- | --- | --- | --- | --- |
+| [VelvetVoice](https://democratic-ai.bevry.me/models/velvetvoice/) | not stated | CC-BY-4.0 | en | **candidate** — one-step flow matching, voice cloning, GGUF; CPU speed unverified |
+| [ZONOS3-Mini](https://democratic-ai.bevry.me/models/zonos3-mini/) | 100M active | Apache-2.0 | multilingual incl. en | **candidate** — real-time on phones and laptops, voice cloning |
+| [Paradee-8M v1.3](https://democratic-ai.bevry.me/models/paradee-8m-v1-3/) | 7.88M | Apache-2.0 | en, hi, fr, es | **candidate** — CPU, distilled from Kokoro-82M; strongest tiny-tier fit |
+| [Audio8-TTS-Realistic-Air](https://democratic-ai.bevry.me/models/audio8-tts-realistic-air/) | 0.6B | Apache-2.0 | multilingual incl. en, id | **candidate** — GGUF/llama.cpp; speaks Indonesian as well as English |
+| [Mach-Boom](https://democratic-ai.bevry.me/models/mach-boom/) | 31M base, 3.5-bit | Apache-2.0 | en | **candidate** — 18.2 MB, 8–10× realtime on one CPU core |
+| [Echo-Air](https://democratic-ai.bevry.me/models/echo-air/) | 31M base, 4-bit | webai non-commercial | en | **candidate** — same Phonon 31M base as Mach-Boom, different quantisation and licence |
+| [Underdog-Woof](https://democratic-ai.bevry.me/models/underdog-woof/) | not stated | Underdog non-commercial | en | **candidate** — 41.5 MB, 13.8× realtime on one CPU thread, 1.42% WER |
+| [Ming-3.0-tts-0.5B](https://democratic-ai.bevry.me/models/ming-3-0-tts-0-5b/) | 0.5B | MIT | multilingual incl. en | **candidate** — voice cloning and paralinguistic control; Mac runtime unverified |
+| [Ming-3.0-tts-tiny](https://democratic-ai.bevry.me/models/ming-3-0-tts-tiny/) | 7.9B-A1.3B | MIT | multilingual incl. en | **candidate** — larger MoE sibling; Mac runtime unverified |
+| [Audio8-TTS-Preview 0.6B](https://democratic-ai.bevry.me/models/audio8-tts-preview-0-6b/) | 0.6B | Apache-2.0 | multilingual incl. en | **candidate** — direct TTS; Realistic Air is the newer build |
+| [Audio8-TTS-Preview 0.1B](https://democratic-ai.bevry.me/models/audio8-tts-preview-0-1b/) | 0.1B | Audio8 community licence | multilingual incl. en | **candidate** — smallest Audio8 build |
+| [Drama 3](https://democratic-ai.bevry.me/models/drama-3/) | 35.9B | Fish Audio research licence | multilingual incl. en | **blocked** — 35.9B, GPU-class; its S2 Pro predecessor was eliminated here for having no usable CPU runtime |
+
+### Not standalone TTS (10)
+
+These are audio models in the catalogue, but their synthesis path is a conversation, an audio-language response, or an editing operation — not a text-to-clip engine that can render a word list.
+
+| Model | Params | Licence | Languages | Status for Sumba Bisa |
+| --- | --- | --- | --- | --- |
+| [Duplex-1.1-2B](https://democratic-ai.bevry.me/models/duplex-1-1-2b/) | 1.2B | Apache-2.0 | en | **not standalone TTS** — full-duplex speech-to-speech |
+| [Duplex-1-200M](https://democratic-ai.bevry.me/models/duplex-1-200m/) | 225M | Apache-2.0 | en | **not standalone TTS** — full-duplex speech-to-speech |
+| [Haru-4B](https://democratic-ai.bevry.me/models/haru-4b/) | 5.3B | Apache-2.0 | en, es, pt, de, fr, zh, ja, ru, ko | **not standalone TTS** — full-duplex speech-to-speech |
+| [Haru-122B-A10B-Preview](https://democratic-ai.bevry.me/models/haru-122b-a10b-preview/) | 123B | Apache-2.0 | en, es, pt, de, fr, zh, ja, ru, ko | **not standalone TTS** — full-duplex speech-to-speech |
+| [LFM3-Audio-2B](https://democratic-ai.bevry.me/models/lfm3-audio-2b/) | 2B | LFM1.0 | multilingual incl. en | **not standalone TTS** — audio foundation model (ASR + speech-to-speech) |
+| [LFM2.5-Audio-1.5B](https://democratic-ai.bevry.me/models/lfm2-5-audio-1-5b/) | 1.5B | LFM1.0 | en | **not standalone TTS** — speech-to-speech audio model with CPU GGUFs |
+| [Ming-3.0-audio-flash](https://democratic-ai.bevry.me/models/ming-3-0-audio-flash/) | 128B | MIT | en, zh | **not standalone TTS** — audio-language model with optional synthesized replies |
+| [Ming-flash-omni-2.0](https://democratic-ai.bevry.me/models/ming-flash-omni-2-0/) | 100B total / 6B active | MIT | en | **not standalone TTS** — omni model |
+| [Ming-UniAudio-16B-A3B](https://democratic-ai.bevry.me/models/ming-uniaudio-16b-a3b/) | 18B | Apache-2.0 | not stated | **not standalone TTS** — unified speech understanding, generation, and editing |
+| [Ming-UniAudio-16B-A3B-Edit](https://democratic-ai.bevry.me/models/ming-uniaudio-16b-a3b-edit/) | 18B | Apache-2.0 | not stated | **not standalone TTS** — speech editing |
+
+### Wrong language or component (3)
+
+| Model | Params | Licence | Languages | Status for Sumba Bisa |
+| --- | --- | --- | --- | --- |
+| [Egyptian Arabic TTS Research](https://democratic-ai.bevry.me/models/egyptian-arabic-tts-research/) | 2.3B | CC-BY-NC-4.0 | ar (Cairene) | **wrong language** — Arabic only |
+| [Underdog-Woof-Japanese](https://democratic-ai.bevry.me/models/underdog-woof-japanese/) | 40.5 MB | Underdog non-commercial | ja | **wrong language** — Japanese only |
+| [Higgs Audio v2 tokenizer](https://democratic-ai.bevry.me/models/higgs-audio-v2-tokenizer/) | 201M | Boson research licence | n/a | **component** — audio tokenizer, not a TTS model |
+
+### Next auditions
+
+Priority order for the next pass, based on the constraints in the README (Apple Silicon CPU, offline, word audio):
+
+1. **Underdog-Woof** — 41.5 MB, English, 13.8× realtime on one CPU thread, 1.42% WER; non-commercial is acceptable here.
+2. **Mach-Boom / Echo-Air** — 18–55 MB Phonon 31M builds, 8–10× realtime on one CPU core; Mach-Boom's Apache-2.0 terms are the cleaner option.
+3. **Paradee-8M v1.3** — 7.88M, CPU, distilled from Kokoro; the closest thing to a drop-in Kokoro replacement.
+4. **ZONOS3-Mini** — 100M active, real-time on laptops and phones, Apache-2.0.
+5. **VelvetVoice** — CC-BY-4.0, GGUF, one-step flow matching; verify CPU speed before committing.
+6. **Audio8-TTS-Realistic-Air** — 0.6B, Apache-2.0, GGUF, and the only direct candidate that also speaks Indonesian.
+7. **Ming-3.0-tts-0.5B** — MIT, 0.5B, multilingual; wire a Mac runtime to check.
+
+The 12 measured engines remain the baseline. None of these candidates displaces Higgs Audio v3 4B until it is auditioned.
+
 ## Toolchain locations (outside the repo, by design)
 
 `~/.cache/sumba-tts/` — python venvs (`kokoro-venv`, `piper-venv`, `chatterbox-venv`), Breeze runtime + Q8 weights. `~/.cache/nemo-build/src/` — NeMo-Speech.cpp + its model cache in `~/Library/Caches/NeMoSpeech/`. `data/higgs/` (in the sumba-bisa repo, gitignored) — Higgs weights.

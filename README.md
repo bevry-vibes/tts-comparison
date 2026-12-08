@@ -29,6 +29,8 @@ Full evidence table in [FINDINGS.md](./FINDINGS.md). Audition clips in [`auditio
 | ❌ eliminated | Fish S2 Pro, Step Audio EditX | No usable open CPU runtime / 13B-class GPU models |
 | ❌ skipped | Qwen3-TTS 1.7B, VoxCPM2 | Apache-2.0 but CUDA-documented and no British voice — revisit if a GPU enters the household |
 
+**Catalogue coverage (2026-12-08):** the [Democratic AI](https://democratic-ai.bevry.me) catalogue now records 25 speech-synthesis roots. [FINDINGS.md § Democratic AI catalogue coverage](./FINDINGS.md#democratic-ai-catalogue-coverage-2026-12-08) maps every one to this project: 12 are direct candidates still to audition, 10 are audio LLMs or speech-to-speech models rather than standalone TTS, and 3 are the wrong language or a component. The measured winner remains Higgs Audio v3 4B until a candidate is auditioned. First in the queue: Underdog-Woof, Mach-Boom/Echo-Air, Paradee-8M, ZONOS3-Mini, VelvetVoice, and Audio8-TTS-Realistic-Air.
+
 ## Where this stands (2026-09-09) & what's next
 
 **The decision landed:** Higgs v3 default voice renders all 194 app words (shipped to sumba-bisa @ d814129, untrimmed, one model load, spectral-QA'd). The audition player ([`auditions/index.html`](./auditions/index.html)) is organised A–E: **A** English voices matrix (incl. Higgs accent clones from macOS Samantha/Daniel refs — 6/6 takes rendered and wired in) · **B** word render A/B (Higgs vs Piper, all 194) · **C** Indonesian (one table) · **D** phoneme library (240 clips — current + extracted sandwich cut + vetted Commons alternates per phoneme) · **E** historical 78rpm records (Lloyd James 1930, Daniel Jones). Settled one-time A/Bs live in [`auditions/diagnostics.html`](./auditions/diagnostics.html).
