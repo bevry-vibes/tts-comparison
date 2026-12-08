@@ -32,7 +32,7 @@ Sources: [Artificial Analysis open-weights leaderboard](https://artificialanalys
 
 ## Democratic AI catalogue coverage (2026-12-08)
 
-The [Democratic AI catalogue](https://democratic-ai.bevry.me) now records **25 speech-synthesis roots**. The showdown above evaluated 12 engines, but most predate the catalogue's 90-day window; only Fish Audio's S2 Pro — the previous release folded into Drama 3 — is a current catalogue record. This section maps every current root to this project so a model cannot fall between the two records. Each model name links to its catalogue page, which carries the Hugging Face card and licence evidence.
+The [Democratic AI catalogue](https://democratic-ai.bevry.me) now records **25 speech-synthesis roots**. The showdown above evaluated 12 engines, but most predate the catalogue's 90-day window; only Fish Audio's S2 Pro is represented in the catalogue, as Drama 3's previous release. This section maps every current root to this project so a model cannot fall between the two records. Each model name links to its catalogue page, which carries the Hugging Face card and licence evidence.
 
 Status meanings: **candidate** = English or multilingual TTS that could plausibly render the app's word audio on this Mac and has not been auditioned; **blocked** = direct TTS but outside the CPU/Metal constraint; **not standalone TTS** = an audio LLM, speech-to-speech model, or editor whose synthesis path is conversational rather than text-to-clip; **wrong language** = no English; **component** = not a TTS model.
 
